@@ -240,12 +240,6 @@ in
         lib.mkIf anyPanelSet (
           let
             anyNonDefaultScreens = ((builtins.any (panel: panel.screen != null)) cfg.panels);
-            panelPreCMD = ''
-              # We delete plasma-org.kde.plasma.desktop-appletsrc to hinder it
-              # growing indefinitely. See:
-              # https://github.com/nix-community/plasma-manager/issues/76
-              [ -f ${config.xdg.configHome}/plasma-org.kde.plasma.desktop-appletsrc ] && rm ${config.xdg.configHome}/plasma-org.kde.plasma.desktop-appletsrc
-            '';
             panelLayoutStr = (
               import ../lib/panel.nix {
                 inherit lib;
@@ -262,7 +256,6 @@ in
             );
           in
           {
-            preCommands = panelPreCMD;
             text = panelLayoutStr;
             postCommands = panelPostCMD;
             restartServices = (
